@@ -82,7 +82,7 @@ window.WOMEN = [
   {
     "id": 5,
     "name": "Joana Cacilda Bessa",
-    "area": "Eleitora e intendente pioneira",
+    "area": "Primeira vereadora do Brasil",
     "years": "1896 · eleita em 1928",
     "quote": "Colocou seu nome onde não esperavam encontrá-lo.",
     "img": "assets/Joana Bessa.png",
@@ -169,7 +169,7 @@ window.WOMEN = [
   {
     "id": 9,
     "name": "Wilma de Faria",
-    "area": "Primeira governadora do RN",
+    "area": "Primeira Deputada Federal e primeira Governadora do Estado do Rio Grande do Norte",
     "years": "1945 · a Guerreira",
     "quote": "Nenhum lugar é grande demais para uma mulher que decidiu chegar.",
     "img": "assets/Wilma de Faria.png",
@@ -263,7 +263,7 @@ window.WOMEN = [
   {
     "id": 13,
     "name": "Maria do Perpétuo Socorro Wanderley de Castro",
-    "area": "Desembargadora do Trabalho",
+    "area": "Primeira mulher a integrar a Corte do TRE/RN como Juíza e primeira mulher a presidir o TRT-21",
     "years": "Nascida em Assú, 1950",
     "quote": "Justiça não é favor. É respeito transformado em caminho.",
     "img": "assets/10-Maria Castro.png",
@@ -287,7 +287,7 @@ window.WOMEN = [
   {
     "id": 14,
     "name": "Cláudia Carvalho Queiroz",
-    "area": "Defensora pública",
+    "area": "Primeira mulher a ocupar o cargo de defensora pública geral",
     "years": "Defensoria Pública do RN",
     "quote": "A lei pode ter rosto humano.",
     "img": "assets/9-Claudia Queiroz.png",

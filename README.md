@@ -19,16 +19,16 @@ No **celular**, toque em uma ilustração para abrir e ler a história daquela m
 2. Nísia Floresta — Educadora e escritora (1810–1885)
 3. Auta de Souza — Poeta (1876–1901)
 4. Celina Guimarães Viana — Primeira eleitora do Brasil (1927)
-5. Joana Cacilda Bessa — Eleitora e intendente pioneira (1928)
+5. Joana Cacilda Bessa — Primeira vereadora do Brasil (1928)
 6. Alzira Soriano — Primeira prefeita eleita do Brasil (1929)
 7. Maria do Céu Pereira Fernandes — Primeira deputada estadual do RN (1934)
 8. Noilde Ramalho — Educadora (1920–2010)
-9. Wilma de Faria — Primeira governadora do RN
+9. Wilma de Faria — Primeira Deputada Federal e primeira Governadora do Estado do Rio Grande do Norte
 10. Maria Gomes de Oliveira — Primeira reitora do Brasil e da América Latina (1973)
 11. Maria Lúcia Maciel Gomes Neto — Primeira presidente da OAB-RN (1982)
 12. Judite de Miranda Monte Nunes — Primeira presidente do TJRN (2011)
-13. Maria do Perpétuo Socorro Wanderley de Castro — Desembargadora do Trabalho
-14. Cláudia Carvalho Queiroz — Defensora pública
+13. Maria do Perpétuo Socorro Wanderley de Castro — Primeira mulher a integrar a Corte do TRE/RN como Juíza e primeira mulher a presidir o TRT-21
+14. Cláudia Carvalho Queiroz — Primeira mulher a ocupar o cargo de defensora pública geral
 15. Ângela Maria Paiva Cruz — Primeira reitora da UFRN (2011)
 
 ## Como funciona
