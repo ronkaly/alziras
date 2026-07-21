@@ -344,6 +344,35 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .sum-meta .si-name{font-family:var(--display);font-weight:500;font-size:1.02rem;line-height:1.1;color:var(--ink);margin:.12rem 0}
 .sum-meta .si-area{font-size:.76rem;color:var(--ink-faint);line-height:1.25}
 
+/* ================= APRESENTAÇÃO / CRÉDITOS ================= */
+.credits{position:relative;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;margin-top:1.1rem;padding-right:.7rem;
+  mask-image:linear-gradient(180deg,transparent,#000 18px,#000 calc(100% - 26px),transparent);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 18px,#000 calc(100% - 26px),transparent);
+  scrollbar-width:thin;scrollbar-color:rgba(120,80,40,.28) transparent}
+.credits::-webkit-scrollbar{width:5px}
+.credits::-webkit-scrollbar-thumb{background:rgba(120,80,40,.28);border-radius:6px}
+.credit-group{margin-bottom:1.05rem;padding-bottom:.95rem;border-bottom:1px solid var(--line-soft)}
+.credit-group:last-child{border-bottom:none}
+.credit-role{font-family:var(--display);font-weight:600;font-size:.66rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--terra);margin-bottom:.35rem}
+.credit-name{font-size:.95rem;line-height:1.5;color:var(--ink-soft);margin-bottom:.15rem}
+.credit-name i{font-style:italic;color:var(--ink-faint);font-size:.88rem}
+.credits-title{font-family:var(--display);font-weight:500;font-size:1.7rem;color:var(--ink);
+  margin:2.2rem 0 1.1rem;padding-top:1.3rem;border-top:1px solid var(--line-soft)}
+/* front-matter card in the mobile gallery */
+.card--front{background:linear-gradient(150deg,#f7efdd,#ead9bd);border:1px solid rgba(120,80,40,.22)}
+.front-card{padding:1.6rem 1.45rem;text-align:left}
+.front-card .cb-area{font-family:var(--display);font-weight:600;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--terra)}
+.fc-title{font-family:var(--display);font-weight:600;font-size:2rem;color:var(--ink);line-height:1;margin:.3rem 0 .6rem}
+.fc-text{font-size:.95rem;line-height:1.6;color:var(--ink-soft);margin-bottom:.95rem}
+.front-card .cb-read{display:inline-flex;align-items:center;gap:.5em;font-family:var(--display);
+  font-style:italic;font-size:.95rem;color:var(--terra-deep)}
+.front-card .cb-read svg{width:15px;height:15px}
+.sum-thumb--front{display:grid;place-items:center;font-size:1.35rem;color:var(--terra);
+  background:linear-gradient(150deg,#f7efdd,#e6d5b8)}
+.story-body--plain{margin-top:0;padding-top:1.6rem}
+
 @media (max-width:879px){
   .book-wrap,.readfoot{display:none!important}
   .gallery{display:block}
@@ -489,42 +518,102 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       + '</div>';
   }
 
+  // ---------- front matter: apresentação + créditos ----------
+  var APRESENTACAO = [
+    'Este e-book integra o <b>Ecossistema Alziras</b>, iniciativa de inovação social voltada ao fomento da participação política feminina no Rio Grande do Norte, desenvolvida no âmbito do Programa de Pós-Graduação em Ciência, Tecnologia e Inovação da Universidade Federal do Rio Grande do Norte (PPgCTI/UFRN), em parceria institucional com o Tribunal Regional Eleitoral do Rio Grande do Norte (TRE-RN).',
+    'Esta obra nasce de um compromisso com a memória e com o futuro. O recorte adotado é: educação, política e atuação institucional. Esses três eixos não esgotam o protagonismo feminino potiguar, mas representam campos nos quais a presença das mulheres foi, por muito tempo, negada, disputada e, ainda assim, conquistada.',
+    'Esta obra, no entanto, não pretende ser exaustiva. É uma semente. O Rio Grande do Norte é vasto, sua história é longa, e as mulheres que a construíram são muitas mais do que estas páginas comportam. Há pioneiras em outros territórios, em outras áreas de atuação, cujas histórias ainda aguardam registro. É para elas, e para quem as conhece, que este livro também se dirige: como um convite à continuidade.',
+    'Que cada município, cada comunidade, cada instituição se reconheça neste esforço e encontre aqui a inspiração para contar suas próprias histórias. A visibilidade do protagonismo feminino não é projeto de uma obra isolada. É um movimento que se multiplica quando outras vozes se somam.'
+  ];
+  var CREDITOS = [
+    ['Coordenação', ['Márcia Regina Miranda Clementino Medeiros', 'Zulmara Virgínia de Carvalho']],
+    ['Ilustrações e diagramação', ['Ronkalt']],
+    ['Roteiros', ['Mark Wynkler']],
+    ['Apoio', ['Letícia Silva Torres <i>— bolsista de extensão (Projeto de Extensão PJ678-2026)</i>']],
+    ['Financiamento', ['Programa Institucional de Extensão na Pós-Graduação (PROEXT-PG/UFRN), por meio do Edital nº 013/2025-UFRN/PROEX']],
+    ['Realização institucional', ['Programa de Pós-Graduação em Ciência, Tecnologia e Inovação (PPgCTI/UFRN)', 'Tribunal Regional Eleitoral do Rio Grande do Norte (TRE-RN)']]
+  ];
+  function apresentacaoParas(){
+    return APRESENTACAO.map(function(p){return '<p>'+p+'</p>';}).join('');
+  }
+  function creditGroups(){
+    return CREDITOS.map(function(g){
+      return '<div class="credit-group"><div class="credit-role">'+g[0]+'</div>'
+        + g[1].map(function(n){return '<div class="credit-name">'+n+'</div>';}).join('')
+        + '</div>';
+    }).join('');
+  }
+  function apresentacaoHTML(){
+    return '<div class="page__inner">'
+      + '<div class="runhead"><span><b>Alziras</b></span><span>Apresentação</span></div>'
+      + '<p class="eyebrow">Ecossistema Alziras</p>'
+      + '<h2 class="chapter-name">As Pioneiras</h2>'
+      + '<p class="years">Apresentação da obra</p>'
+      + '<div class="prose" style="margin-top:1.4rem">'+apresentacaoParas()+'</div>'
+      + '<div class="folio">✦</div>'
+      + '</div>';
+  }
+  function creditosHTML(){
+    return '<div class="page__inner">'
+      + '<div class="runhead"><span><b>Alziras</b></span><span>Créditos</span></div>'
+      + '<p class="eyebrow">Ficha técnica</p>'
+      + '<h2 class="chapter-name">Créditos</h2>'
+      + '<div class="credits">'+creditGroups()+'</div>'
+      + '<div class="folio">✦</div>'
+      + '</div>';
+  }
+
+  // ---------- spreads: front matter, depois as quinze pioneiras ----------
+  var SPREADS = [{front:true}].concat(W.map(function(w){ return {front:false, w:w}; }));
+  function leftHTML(s){  return s.front ? apresentacaoHTML() : textHTML(s.w); }
+  function rightHTML(s){ return s.front ? creditosHTML()     : imgHTML(s.w);  }
+  function rightKind(s){ return s.front ? 'txt' : 'art'; }
+
   // ---------- desktop book ----------
   var book=el('book'), pgLeft=el('pgLeft'), pgRight=el('pgRight'),
       leaf=el('leaf'), leafFront=el('leafFront'), leafBack=el('leafBack');
 
   function setSpread(i){
     idx=i;
-    pgLeft.innerHTML = textHTML(W[i]);
-    pgRight.innerHTML = imgHTML(W[i]);
+    var s=SPREADS[i];
+    pgLeft.innerHTML = leftHTML(s);
+    pgRight.innerHTML = rightHTML(s);
+    pgRight.className = 'page page--right '+rightKind(s);
     updateChrome();
   }
   function updateChrome(){
+    var s=SPREADS[idx];
     el('prevBtn').disabled = idx===0;
-    el('nextBtn').disabled = idx===W.length-1;
-    el('rfName').textContent = W[idx].name;
-    el('rfPos').textContent = pad(idx+1)+' — '+pad(W.length);
+    el('nextBtn').disabled = idx===SPREADS.length-1;
+    el('rfName').textContent = s.front ? 'As Pioneiras · Créditos' : s.w.name;
+    el('rfPos').textContent  = s.front ? 'Apresentação' : pad(s.w.id)+' — '+pad(W.length);
   }
 
   function flip(dir){
     if(flipping) return;
     var target = idx + dir;
-    if(target<0 || target>=W.length) return;
+    if(target<0 || target>=SPREADS.length) return;
     // Reduced motion: switch instantly, no page-turn.
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){ setSpread(target); return; }
     flipping=true;
-    var cur=W[idx], nxt=W[target];
+    var cur=SPREADS[idx], nxt=SPREADS[target];
+    var FF='leaf__face leaf__face--front ', FB='leaf__face leaf__face--back ';
 
     if(dir>0){
-      // reveal next image beneath, front=current image, back=next text
-      pgRight.innerHTML = imgHTML(nxt);
-      leafFront.innerHTML = '<div class="leaf__shade"></div>' + imgHTML(cur);
-      leafBack.innerHTML  = '<div class="leaf__shade"></div>' + textHTML(nxt);
+      // reveal next right page beneath; front=current right, back=next left
+      pgRight.innerHTML = rightHTML(nxt);
+      pgRight.className = 'page page--right '+rightKind(nxt);
+      leafFront.className = FF+rightKind(cur);
+      leafBack.className  = FB+'txt';
+      leafFront.innerHTML = '<div class="leaf__shade"></div>' + rightHTML(cur);
+      leafBack.innerHTML  = '<div class="leaf__shade"></div>' + leftHTML(nxt);
       leaf.className='leaf is-flipping leaf--next';
     } else {
-      pgLeft.innerHTML = textHTML(nxt);
-      leafFront.innerHTML = '<div class="leaf__shade"></div>' + textHTML(cur);
-      leafBack.innerHTML  = '<div class="leaf__shade"></div>' + imgHTML(nxt);
+      pgLeft.innerHTML = leftHTML(nxt);
+      leafFront.className = FF+'txt';
+      leafBack.className  = FB+rightKind(nxt);
+      leafFront.innerHTML = '<div class="leaf__shade"></div>' + leftHTML(cur);
+      leafBack.innerHTML  = '<div class="leaf__shade"></div>' + rightHTML(nxt);
       leaf.className='leaf is-flipping leaf--prev';
     }
     // restart the animation cleanly
@@ -537,6 +626,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       clearTimeout(safety);
       setSpread(target);
       leaf.className='leaf';
+      leafFront.className='leaf__face leaf__face--front';
+      leafBack.className='leaf__face leaf__face--back';
       leafFront.innerHTML=''; leafBack.innerHTML='';
       flipping=false;
     };
@@ -562,6 +653,17 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   // ---------- mobile gallery ----------
   function buildGallery(){
     var g=el('galGrid'); g.innerHTML='';
+    // front matter (apresentação + créditos)
+    var f=document.createElement('button');
+    f.className='card card--front'; f.type='button';
+    f.innerHTML='<div class="front-card">'
+      + '<div class="cb-area">Ecossistema Alziras</div>'
+      + '<div class="fc-title">As Pioneiras</div>'
+      + '<p class="fc-text">Apresentação da obra, o recorte adotado e os créditos institucionais.</p>'
+      + '<span class="cb-read">Ler a apresentação <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'
+      + '</div>';
+    f.addEventListener('click', function(){ openStory(0); });
+    g.appendChild(f);
     W.forEach(function(w,i){
       var c=document.createElement('button');
       c.className='card'; c.type='button';
@@ -571,7 +673,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         + '<div class="card-body"><div class="cb-area">'+w.area+'</div>'
         + '<div class="cb-name">'+w.name+'</div>'
         + '<span class="cb-read">Ler a história <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>';
-      c.addEventListener('click', function(){ openStory(i); });
+      c.addEventListener('click', function(){ openStory(i+1); });
       g.appendChild(c);
     });
     var io=new IntersectionObserver(function(es){
@@ -582,9 +684,15 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
   // ---------- story overlay (mobile) ----------
   var story=el('story'), storyScroll=el('storyScroll');
+  function storyNavHTML(){
+    var prev=idx>0, next=idx<SPREADS.length-1;
+    return '<div class="story-nav">'
+      + '<button id="stPrev"'+(prev?'':' disabled')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Anterior</button>'
+      + '<button id="stNext"'+(next?'':' disabled')+'>Próxima <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'
+      + '</div>';
+  }
   function storyHTML(w){
     var paras=w.paragraphs.map(function(p){return '<p>'+p+'</p>';}).join('');
-    var prev=idx>0, next=idx<W.length-1;
     return '<div class="story-hero"><img src="'+enc(w.img)+'" alt="Ilustração de '+w.name+'"></div>'
       + '<div class="story-body">'
       + '<p class="eyebrow">'+w.area+'</p>'
@@ -593,20 +701,32 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       + '<p class="epigraph">“'+w.quote+'”</p>'
       + '<div class="prose">'+paras+'</div>'
       + '</div>'
-      + '<div class="story-nav">'
-      + '<button id="stPrev"'+(prev?'':' disabled')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Anterior</button>'
-      + '<button id="stNext"'+(next?'':' disabled')+'>Próxima <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'
-      + '</div>';
+      + storyNavHTML();
+  }
+  function storyFrontHTML(){
+    return '<div class="story-body story-body--plain">'
+      + '<p class="eyebrow">Ecossistema Alziras</p>'
+      + '<h2 class="chapter-name">As Pioneiras</h2>'
+      + '<div class="prose" style="margin-top:1.2rem">'+apresentacaoParas()+'</div>'
+      + '<h3 class="credits-title">Créditos</h3>'
+      + '<div class="credits">'+creditGroups()+'</div>'
+      + '</div>'
+      + storyNavHTML();
   }
   function renderStory(){
-    idx=Math.max(0,Math.min(W.length-1,idx));
-    var w=W[idx];
-    el('storyHead').textContent = pad(w.id)+' · '+w.name;
-    storyScroll.innerHTML=storyHTML(w);
+    idx=Math.max(0,Math.min(SPREADS.length-1,idx));
+    var s=SPREADS[idx];
+    if(s.front){
+      el('storyHead').textContent = 'Apresentação';
+      storyScroll.innerHTML = storyFrontHTML();
+    } else {
+      el('storyHead').textContent = pad(s.w.id)+' · '+s.w.name;
+      storyScroll.innerHTML = storyHTML(s.w);
+    }
     storyScroll.scrollTop=0;
     var p=el('stPrev'), n=el('stNext');
     if(p) p.addEventListener('click',function(){ if(idx>0){idx--; renderStory();}});
-    if(n) n.addEventListener('click',function(){ if(idx<W.length-1){idx++; renderStory();}});
+    if(n) n.addEventListener('click',function(){ if(idx<SPREADS.length-1){idx++; renderStory();}});
   }
   function openStory(i){ idx=i; renderStory(); story.classList.add('is-open'); document.body.style.overflow='hidden'; }
   function closeStory(){ story.classList.remove('is-open'); }
@@ -614,6 +734,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   // ---------- sumário ----------
   function buildSumario(){
     var s=el('sumGrid'); s.innerHTML='';
+    var f=document.createElement('button');
+    f.className='sum-item'; f.type='button';
+    f.innerHTML='<div class="sum-thumb sum-thumb--front">✦</div>'
+      + '<div class="sum-meta"><div class="si-num">—</div>'
+      + '<div class="si-name">Apresentação</div>'
+      + '<div class="si-area">As Pioneiras · Créditos</div></div>';
+    f.addEventListener('click',function(){ jumpTo(0); });
+    s.appendChild(f);
     W.forEach(function(w,i){
       var b=document.createElement('button');
       b.className='sum-item'; b.type='button';
@@ -621,7 +749,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         + '<div class="sum-meta"><div class="si-num">'+pad(w.id)+'</div>'
         + '<div class="si-name">'+w.name+'</div>'
         + '<div class="si-area">'+w.area+'</div></div>';
-      b.addEventListener('click',function(){ jumpTo(i); });
+      b.addEventListener('click',function(){ jumpTo(i+1); });
       s.appendChild(b);
     });
   }
@@ -670,7 +798,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     if(story.classList.contains('is-open')){
       if(e.key==='Escape') closeStory();
       if(e.key==='ArrowLeft' && idx>0){idx--;renderStory();}
-      if(e.key==='ArrowRight' && idx<W.length-1){idx++;renderStory();}
+      if(e.key==='ArrowRight' && idx<SPREADS.length-1){idx++;renderStory();}
       return;
     }
     if(e.key==='ArrowLeft') flip(-1);
